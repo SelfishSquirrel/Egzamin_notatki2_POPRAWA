@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="mobilna.MainPage">
+
+    <ScrollView Background="AliceBlue">
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25" Background="AliceBlue">
+
+            <Label Text="Notatki" TextColor="MediumBlue" FontSize="25"></Label>
+
+            <CollectionView ItemsSource="{Binding Collection}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Title}" />
+                            <Label Text="{Binding Desc}" />
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <VerticalStackLayout Padding="0,350,0,0">
+                <Label Text="Dodanie notatki" FontSize="15" TextColor="MediumBlue"></Label>
+                <Label Text="Tytul notatki:"></Label>
+                <Entry x:Name="TitleEntry"></Entry>
+                <Label Text="Tresc notatki:"></Label>
+                <Entry x:Name="DescEntry"></Entry>
+                <Button Clicked="Dodaj_Clicked" Text="DODAJ" TextColor="MediumBlue"></Button>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+
+     
+    </ScrollView>
+
+</ContentPage>
